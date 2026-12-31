@@ -1,0 +1,13 @@
+run_id,machine,condition,label,sample_rate_hz,path,mat_key
+cwru-105,cwru-rig,0hp,inner_race,12000,cwru-files/105.mat,X105_DE_time
+cwru-106,cwru-rig,1hp,inner_race,12000,cwru-files/106.mat,X106_DE_time
+cwru-107,cwru-rig,2hp,inner_race,12000,cwru-files/107.mat,X107_DE_time
+cwru-108,cwru-rig,3hp,inner_race,12000,cwru-files/108.mat,X108_DE_time
+cwru-118,cwru-rig,0hp,ball,12000,cwru-files/118.mat,X118_DE_time
+cwru-119,cwru-rig,1hp,ball,12000,cwru-files/119.mat,X119_DE_time
+cwru-120,cwru-rig,2hp,ball,12000,cwru-files/120.mat,X120_DE_time
+cwru-121,cwru-rig,3hp,ball,12000,cwru-files/121.mat,X121_DE_time
+cwru-130,cwru-rig,0hp,outer_race,12000,cwru-files/130.mat,X130_DE_time
+cwru-131,cwru-rig,1hp,outer_race,12000,cwru-files/131.mat,X131_DE_time
+cwru-132,cwru-rig,2hp,outer_race,12000,cwru-files/132.mat,X132_DE_time
+cwru-133,cwru-rig,3hp,outer_race,12000,cwru-files/133.mat,X133_DE_time

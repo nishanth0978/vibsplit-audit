@@ -1,0 +1,1280 @@
+{
+  "schema_version": 1,
+  "source": "simulation",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "seed": 42,
+  "window_samples": 512,
+  "hop_samples": 256,
+  "sample_rate_hz": 2048,
+  "features": [
+    "rms",
+    "crest_factor",
+    "excess_kurtosis",
+    "dominant_hz",
+    "centroid_hz",
+    "power_below_10pct_nyquist",
+    "power_above_30pct_nyquist"
+  ],
+  "holdout": {
+    "run_ids": [],
+    "machines": [
+      "M07"
+    ],
+    "conditions": [
+      "high"
+    ]
+  },
+  "model": "StandardScaler + LogisticRegression with equal total classifier weight per run",
+  "grouped_evaluation": {
+    "class_order": [
+      "healthy",
+      "imbalance",
+      "impacts"
+    ],
+    "window_metrics": {
+      "items": 90,
+      "accuracy": 0.7111111111111111,
+      "balanced_accuracy": 0.7111111111111111,
+      "macro_f1": 0.6863075196408529,
+      "confusion_matrix_true_rows": [
+        [
+          9,
+          0,
+          21
+        ],
+        [
+          5,
+          25,
+          0
+        ],
+        [
+          0,
+          0,
+          30
+        ]
+      ]
+    },
+    "run_metrics": {
+      "items": 6,
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.6666666666666666,
+      "macro_f1": 0.5555555555555555,
+      "confusion_matrix_true_rows": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    "run_majority_baseline": {
+      "class": "healthy",
+      "metrics": {
+        "items": 6,
+        "accuracy": 0.3333333333333333,
+        "balanced_accuracy": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "confusion_matrix_true_rows": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "review": {
+      "minimum_mean_class_score": 0.6,
+      "minimum_window_agreement": 0.6666666666666666,
+      "maximum_outside_training_fraction": 0.25,
+      "unflagged_runs": 3,
+      "unflagged_accuracy": 1.0
+    },
+    "run_predictions": [
+      {
+        "run_id": "M07-high-healthy-1",
+        "actual": "healthy",
+        "predicted": "impacts",
+        "windows": 15,
+        "scores_in_class_order": [
+          0.38559850761232,
+          0.12856356804505628,
+          0.4858379243426237
+        ],
+        "window_agreement": 0.7333333333333333,
+        "outside_training_fraction": 0.0,
+        "review_flags": [
+          "low_mean_class_score"
+        ]
+      },
+      {
+        "run_id": "M07-high-healthy-2",
+        "actual": "healthy",
+        "predicted": "impacts",
+        "windows": 15,
+        "scores_in_class_order": [
+          0.34716466087497044,
+          0.07996910825345944,
+          0.5728662308715701
+        ],
+        "window_agreement": 0.6666666666666666,
+        "outside_training_fraction": 0.0,
+        "review_flags": [
+          "low_mean_class_score"
+        ]
+      },
+      {
+        "run_id": "M07-high-imbalance-1",
+        "actual": "imbalance",
+        "predicted": "imbalance",
+        "windows": 15,
+        "scores_in_class_order": [
+          0.4662223745907911,
+          0.5314296100461152,
+          0.0023480153630938126
+        ],
+        "window_agreement": 0.6666666666666666,
+        "outside_training_fraction": 0.0,
+        "review_flags": [
+          "low_mean_class_score"
+        ]
+      },
+      {
+        "run_id": "M07-high-imbalance-2",
+        "actual": "imbalance",
+        "predicted": "imbalance",
+        "windows": 15,
+        "scores_in_class_order": [
+          0.2646911667427377,
+          0.7318297510476105,
+          0.003479082209651749
+        ],
+        "window_agreement": 1.0,
+        "outside_training_fraction": 0.0,
+        "review_flags": []
+      },
+      {
+        "run_id": "M07-high-impacts-1",
+        "actual": "impacts",
+        "predicted": "impacts",
+        "windows": 15,
+        "scores_in_class_order": [
+          0.00011047224751845104,
+          0.00014209169349979593,
+          0.9997474360589819
+        ],
+        "window_agreement": 1.0,
+        "outside_training_fraction": 0.0,
+        "review_flags": []
+      },
+      {
+        "run_id": "M07-high-impacts-2",
+        "actual": "impacts",
+        "predicted": "impacts",
+        "windows": 15,
+        "scores_in_class_order": [
+          0.0036344071866580927,
+          0.007965310087367967,
+          0.9884002827259741
+        ],
+        "window_agreement": 1.0,
+        "outside_training_fraction": 0.0,
+        "review_flags": []
+      }
+    ],
+    "coefficients_in_feature_order": [
+      [
+        -1.6925271715370098,
+        -0.2586798478037216,
+        0.9463439938479747,
+        0.22514770411610657,
+        3.5787864453708256,
+        2.095940088500111,
+        -3.5084070125854776
+      ],
+      [
+        0.6583323414687964,
+        -0.4109312061035735,
+        -1.7088610560921451,
+        -0.02967850582867936,
+        2.1073013283378734,
+        1.0210185248412673,
+        -0.4598895391987602
+      ],
+      [
+        1.0341948300682167,
+        0.6696110539072948,
+        0.762517062244173,
+        -0.19546919828742676,
+        -5.686087773708704,
+        -3.1169586133413834,
+        3.968296551784242
+      ]
+    ],
+    "intercepts": [
+      -0.002892806698779276,
+      -0.14253205345853734,
+      0.14542486015733846
+    ],
+    "coefficient_class_order": [
+      "healthy",
+      "imbalance",
+      "impacts"
+    ],
+    "preprocessing": {
+      "fit_partition": "train",
+      "scaler_fit_windows": 1080,
+      "mean_in_feature_order": [
+        0.37223440598489027,
+        2.570528398159612,
+        -0.7176401930256039,
+        30.32962962962963,
+        119.68020450754034,
+        0.7759694029186507,
+        0.10935403279482807
+      ],
+      "scale_in_feature_order": [
+        0.1444318711418522,
+        0.4277387135101014,
+        0.3733083600132603,
+        17.562867284991672,
+        63.95642495985637,
+        0.1551376067086399,
+        0.08943570891133124
+      ],
+      "min_in_feature_order": [
+        0.1560984726190271,
+        1.695062475806828,
+        -1.4221254077487457,
+        24.0,
+        27.13257192907349,
+        0.3641248056184484,
+        0.003532645585034176
+      ],
+      "max_in_feature_order": [
+        0.7444023499081942,
+        3.93585294190815,
+        0.3558549242680571,
+        268.0,
+        309.9807864145581,
+        0.9941293577701263,
+        0.43168318734958555
+      ]
+    },
+    "train": [
+      {
+        "run_id": "M01-low-healthy-1",
+        "machine": "M01",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-low-healthy-2",
+        "machine": "M01",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-low-imbalance-1",
+        "machine": "M01",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-low-imbalance-2",
+        "machine": "M01",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-low-impacts-1",
+        "machine": "M01",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-low-impacts-2",
+        "machine": "M01",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-medium-healthy-1",
+        "machine": "M01",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-medium-healthy-2",
+        "machine": "M01",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-medium-imbalance-1",
+        "machine": "M01",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-medium-imbalance-2",
+        "machine": "M01",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-medium-impacts-1",
+        "machine": "M01",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-medium-impacts-2",
+        "machine": "M01",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-low-healthy-1",
+        "machine": "M02",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-low-healthy-2",
+        "machine": "M02",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-low-imbalance-1",
+        "machine": "M02",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-low-imbalance-2",
+        "machine": "M02",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-low-impacts-1",
+        "machine": "M02",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-low-impacts-2",
+        "machine": "M02",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-medium-healthy-1",
+        "machine": "M02",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-medium-healthy-2",
+        "machine": "M02",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-medium-imbalance-1",
+        "machine": "M02",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-medium-imbalance-2",
+        "machine": "M02",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-medium-impacts-1",
+        "machine": "M02",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-medium-impacts-2",
+        "machine": "M02",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-low-healthy-1",
+        "machine": "M03",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-low-healthy-2",
+        "machine": "M03",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-low-imbalance-1",
+        "machine": "M03",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-low-imbalance-2",
+        "machine": "M03",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-low-impacts-1",
+        "machine": "M03",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-low-impacts-2",
+        "machine": "M03",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-medium-healthy-1",
+        "machine": "M03",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-medium-healthy-2",
+        "machine": "M03",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-medium-imbalance-1",
+        "machine": "M03",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-medium-imbalance-2",
+        "machine": "M03",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-medium-impacts-1",
+        "machine": "M03",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-medium-impacts-2",
+        "machine": "M03",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-low-healthy-1",
+        "machine": "M04",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-low-healthy-2",
+        "machine": "M04",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-low-imbalance-1",
+        "machine": "M04",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-low-imbalance-2",
+        "machine": "M04",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-low-impacts-1",
+        "machine": "M04",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-low-impacts-2",
+        "machine": "M04",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-medium-healthy-1",
+        "machine": "M04",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-medium-healthy-2",
+        "machine": "M04",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-medium-imbalance-1",
+        "machine": "M04",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-medium-imbalance-2",
+        "machine": "M04",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-medium-impacts-1",
+        "machine": "M04",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-medium-impacts-2",
+        "machine": "M04",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-low-healthy-1",
+        "machine": "M05",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-low-healthy-2",
+        "machine": "M05",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-low-imbalance-1",
+        "machine": "M05",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-low-imbalance-2",
+        "machine": "M05",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-low-impacts-1",
+        "machine": "M05",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-low-impacts-2",
+        "machine": "M05",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-medium-healthy-1",
+        "machine": "M05",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-medium-healthy-2",
+        "machine": "M05",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-medium-imbalance-1",
+        "machine": "M05",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-medium-imbalance-2",
+        "machine": "M05",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-medium-impacts-1",
+        "machine": "M05",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-medium-impacts-2",
+        "machine": "M05",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-low-healthy-1",
+        "machine": "M06",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-low-healthy-2",
+        "machine": "M06",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-low-imbalance-1",
+        "machine": "M06",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-low-imbalance-2",
+        "machine": "M06",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-low-impacts-1",
+        "machine": "M06",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-low-impacts-2",
+        "machine": "M06",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-medium-healthy-1",
+        "machine": "M06",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-medium-healthy-2",
+        "machine": "M06",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-medium-imbalance-1",
+        "machine": "M06",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-medium-imbalance-2",
+        "machine": "M06",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-medium-impacts-1",
+        "machine": "M06",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-medium-impacts-2",
+        "machine": "M06",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      }
+    ],
+    "test": [
+      {
+        "run_id": "M07-high-healthy-1",
+        "machine": "M07",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-high-healthy-2",
+        "machine": "M07",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-high-imbalance-1",
+        "machine": "M07",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-high-imbalance-2",
+        "machine": "M07",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-high-impacts-1",
+        "machine": "M07",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-high-impacts-2",
+        "machine": "M07",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      }
+    ],
+    "excluded": [
+      {
+        "run_id": "M01-high-healthy-1",
+        "machine": "M01",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-high-healthy-2",
+        "machine": "M01",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-high-imbalance-1",
+        "machine": "M01",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-high-imbalance-2",
+        "machine": "M01",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-high-impacts-1",
+        "machine": "M01",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M01-high-impacts-2",
+        "machine": "M01",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-high-healthy-1",
+        "machine": "M02",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-high-healthy-2",
+        "machine": "M02",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-high-imbalance-1",
+        "machine": "M02",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-high-imbalance-2",
+        "machine": "M02",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-high-impacts-1",
+        "machine": "M02",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M02-high-impacts-2",
+        "machine": "M02",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-high-healthy-1",
+        "machine": "M03",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-high-healthy-2",
+        "machine": "M03",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-high-imbalance-1",
+        "machine": "M03",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-high-imbalance-2",
+        "machine": "M03",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-high-impacts-1",
+        "machine": "M03",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M03-high-impacts-2",
+        "machine": "M03",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-high-healthy-1",
+        "machine": "M04",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-high-healthy-2",
+        "machine": "M04",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-high-imbalance-1",
+        "machine": "M04",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-high-imbalance-2",
+        "machine": "M04",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-high-impacts-1",
+        "machine": "M04",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M04-high-impacts-2",
+        "machine": "M04",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-high-healthy-1",
+        "machine": "M05",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-high-healthy-2",
+        "machine": "M05",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-high-imbalance-1",
+        "machine": "M05",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-high-imbalance-2",
+        "machine": "M05",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-high-impacts-1",
+        "machine": "M05",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M05-high-impacts-2",
+        "machine": "M05",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-high-healthy-1",
+        "machine": "M06",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-high-healthy-2",
+        "machine": "M06",
+        "condition": "high",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-high-imbalance-1",
+        "machine": "M06",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-high-imbalance-2",
+        "machine": "M06",
+        "condition": "high",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-high-impacts-1",
+        "machine": "M06",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M06-high-impacts-2",
+        "machine": "M06",
+        "condition": "high",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-low-healthy-1",
+        "machine": "M07",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-low-healthy-2",
+        "machine": "M07",
+        "condition": "low",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-low-imbalance-1",
+        "machine": "M07",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-low-imbalance-2",
+        "machine": "M07",
+        "condition": "low",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-low-impacts-1",
+        "machine": "M07",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-low-impacts-2",
+        "machine": "M07",
+        "condition": "low",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-medium-healthy-1",
+        "machine": "M07",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-medium-healthy-2",
+        "machine": "M07",
+        "condition": "medium",
+        "label": "healthy",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-medium-imbalance-1",
+        "machine": "M07",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-medium-imbalance-2",
+        "machine": "M07",
+        "condition": "medium",
+        "label": "imbalance",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-medium-impacts-1",
+        "machine": "M07",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      },
+      {
+        "run_id": "M07-medium-impacts-2",
+        "machine": "M07",
+        "condition": "medium",
+        "label": "impacts",
+        "samples": 4096
+      }
+    ],
+    "train_windows": 1080,
+    "test_windows": 90,
+    "test_windows_with_overlapping_train_samples": 0,
+    "shared_ids": {
+      "run_id": [],
+      "machine": [],
+      "condition": []
+    }
+  },
+  "random_window_leakage_demo": {
+    "status": "leakage_demonstration_only",
+    "warning": "Invalid for generalization: random windows mix recordings across partitions.",
+    "class_order": [
+      "healthy",
+      "imbalance",
+      "impacts"
+    ],
+    "seed": 42,
+    "train_windows": 1080,
+    "test_windows": 90,
+    "shared_run_ids": [
+      "M01-low-healthy-2",
+      "M01-low-imbalance-1",
+      "M01-low-impacts-1",
+      "M01-medium-imbalance-2",
+      "M01-medium-impacts-1",
+      "M01-medium-impacts-2",
+      "M02-low-healthy-1",
+      "M02-low-healthy-2",
+      "M02-low-impacts-1",
+      "M02-low-impacts-2",
+      "M02-medium-healthy-1",
+      "M02-medium-healthy-2",
+      "M02-medium-imbalance-1",
+      "M02-medium-imbalance-2",
+      "M02-medium-impacts-1",
+      "M02-medium-impacts-2",
+      "M03-low-healthy-1",
+      "M03-low-healthy-2",
+      "M03-low-imbalance-1",
+      "M03-low-imbalance-2",
+      "M03-low-impacts-1",
+      "M03-low-impacts-2",
+      "M03-medium-healthy-1",
+      "M03-medium-imbalance-1",
+      "M03-medium-imbalance-2",
+      "M03-medium-impacts-1",
+      "M04-low-healthy-1",
+      "M04-low-imbalance-2",
+      "M04-low-impacts-1",
+      "M04-low-impacts-2",
+      "M04-medium-healthy-1",
+      "M04-medium-healthy-2",
+      "M04-medium-impacts-2",
+      "M05-low-healthy-1",
+      "M05-low-healthy-2",
+      "M05-low-imbalance-2",
+      "M05-low-impacts-1",
+      "M05-low-impacts-2",
+      "M05-medium-healthy-1",
+      "M05-medium-healthy-2",
+      "M05-medium-imbalance-1",
+      "M05-medium-impacts-1",
+      "M06-low-healthy-1",
+      "M06-low-imbalance-1",
+      "M06-low-imbalance-2",
+      "M06-low-impacts-2",
+      "M06-medium-healthy-1",
+      "M06-medium-healthy-2",
+      "M06-medium-imbalance-1",
+      "M06-medium-imbalance-2",
+      "M06-medium-impacts-1",
+      "M06-medium-impacts-2",
+      "M07-high-healthy-1",
+      "M07-high-healthy-2",
+      "M07-high-imbalance-1",
+      "M07-high-impacts-1",
+      "M07-high-impacts-2"
+    ],
+    "test_windows_with_overlapping_train_samples": 89,
+    "random_window_metrics": {
+      "items": 90,
+      "accuracy": 0.8777777777777778,
+      "balanced_accuracy": 0.8777777777777778,
+      "macro_f1": 0.8763968676536983,
+      "confusion_matrix_true_rows": [
+        [
+          27,
+          2,
+          1
+        ],
+        [
+          8,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          30
+        ]
+      ]
+    }
+  }
+}
