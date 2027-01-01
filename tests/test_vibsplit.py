@@ -1,6 +1,5 @@
 import csv
 from dataclasses import replace
-import io
 import json
 from pathlib import Path
 import subprocess
@@ -176,21 +175,21 @@ class CliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
             manifest = root / "manifest.csv"
-            def write(signal, key):
-                buffer = io.StringIO()
-                writer = csv.writer(buffer)
-                writer.writerow(["run_id", "machine", "condition", "label", "sample_rate_hz", "path", "mat_key"])
-                writer.writerow(["r1", "machine", "low", "healthy", 1000, signal, key])
-                manifest.write_text(buffer.getvalue(), encoding="utf-8")
-
-            write("bad.csv", "")
+            header = ["run_id", "machine", "condition", "label", "sample_rate_hz", "path", "mat_key"]
             (root / "bad.csv").write_text("value,other\n0,0\n", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "line 2.*signal CSV"):
-                read_manifest(manifest)
-            write("bad.mat", "missing")
             savemat(root / "bad.mat", {"other": np.arange(512)})
-            with self.assertRaisesRegex(ValueError, "line 2.*missing"):
-                read_manifest(manifest)
+            for row_end in ("\n", "\r\n"):
+                for signal, key, message in (
+                    ("bad.csv", "", "signal CSV"),
+                    ("bad.mat", "missing", "missing"),
+                ):
+                    with self.subTest(row_end=row_end, signal=signal):
+                        with manifest.open("w", newline="", encoding="utf-8") as handle:
+                            writer = csv.writer(handle, lineterminator=row_end)
+                            writer.writerow(header)
+                            writer.writerow(["r1", "machine", "low", "healthy", 1000, signal, key])
+                        with self.assertRaisesRegex(ValueError, f"^manifest line 2: .*{message}"):
+                            read_manifest(manifest)
 
     def test_external_signal_paths_require_opt_in(self):
         with tempfile.TemporaryDirectory() as scratch:
