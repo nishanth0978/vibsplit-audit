@@ -39,22 +39,26 @@ def _features(windows: np.ndarray, rate: float) -> np.ndarray:
         crest = 1 / np.sqrt(mean_square)
         kurtosis = np.mean(normalized ** 4, axis=1) / mean_square ** 2 - 3
 
-        tapered = normalized * np.hanning(windows.shape[1])
+        size = windows.shape[1]
+        tapered = normalized * np.hanning(size)
         # One-sided energy weights account for the omitted negative frequencies.
         power = np.abs(np.fft.rfft(tapered, axis=1)) ** 2
         power[:, 1:] *= 2
-        if windows.shape[1] % 2 == 0:
+        if size % 2 == 0:
             power[:, -1] /= 2
         power[:, 0] = 0
-        frequencies = np.fft.rfftfreq(windows.shape[1], d=1.0 / rate)
+        frequencies = np.fft.rfftfreq(size, d=1.0 / rate)
         total = power.sum(axis=1)
         if np.any(total == 0):
             raise ValueError("window has no non-DC Hann-tapered spectral energy")
         fractions = power / total[:, None]
+        # Bin k has frequency k * rate / size. Compare against 1/20 and
+        # 3/20 of rate exactly, so Hz rounding cannot move an edge bin.
+        scaled_bins = 20 * np.arange(power.shape[1])
         result = np.column_stack((
             rms, crest, kurtosis, frequencies[power.argmax(axis=1)],
-            fractions @ frequencies, fractions[:, frequencies < 0.05 * rate].sum(axis=1),
-            fractions[:, frequencies >= 0.15 * rate].sum(axis=1),
+            fractions @ frequencies, fractions[:, scaled_bins < size].sum(axis=1),
+            fractions[:, scaled_bins >= 3 * size].sum(axis=1),
         ))
     if not np.isfinite(result).all():
         raise ValueError("feature calculation produced non-finite values")

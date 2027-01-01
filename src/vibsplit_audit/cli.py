@@ -89,5 +89,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"vibsplit-audit: {exc}", file=sys.stderr)
         return 2
     _print_summary(report)
-    print(f"Report: {args.output}")
+    path_display = str(args.output)
+    encoding = getattr(sys.stdout, "encoding", None)
+    if encoding:
+        # Preserve the output stream's encoding, even when the path contains
+        # characters a redirected legacy Windows stream cannot represent.
+        path_display = path_display.encode(encoding, "backslashreplace").decode(encoding)
+    print(f"Report: {path_display}")
     return 0
