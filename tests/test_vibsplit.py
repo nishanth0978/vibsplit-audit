@@ -1,6 +1,7 @@
 import csv
 from dataclasses import replace
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -106,6 +107,20 @@ class FeatureTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, f"{run.run_id}.*constant"):
             window_runs([run], 512, 256)
 
+    def test_power_bands_assign_exact_boundary_bins(self):
+        size = 120
+        t = np.arange(size) / size
+        samples = np.sin(2 * np.pi * 6 * t) + 2 * np.sin(2 * np.pi * 18 * t)
+        run = replace(simulate(42)[0], samples=samples, sample_rate_hz=22_050)
+        spectrum = np.abs(np.fft.rfft((samples - samples.mean()) * np.hanning(size))) ** 2
+        spectrum[0] = 0
+        spectrum[1:-1] *= 2
+        result = window_runs([run], size, size).features[0]
+        np.testing.assert_allclose(result[-2:], [
+            spectrum[:6].sum() / spectrum.sum(),
+            spectrum[18:].sum() / spectrum.sum(),
+        ])
+
     def test_raw_overlap_counts_strict_intervals_on_the_same_run(self):
         def windows(run_ids, starts):
             return Windows(np.zeros((len(starts), 1)), np.array(["label"] * len(starts)),
@@ -116,11 +131,21 @@ class FeatureTests(unittest.TestCase):
 
 
 class CliTests(unittest.TestCase):
-    def invoke(self, *args):
+    def invoke(self, *args, io_encoding=None):
         return subprocess.run(
             [sys.executable, "-m", "vibsplit_audit", *map(str, args)],
             capture_output=True, text=True, check=False,
+            encoding=io_encoding,
+            env={**os.environ, "PYTHONIOENCODING": io_encoding} if io_encoding else None,
         )
+
+    def test_non_ascii_output_path_with_legacy_stdout(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch) / "\u62a5\u544a.json"
+            result = self.invoke("demo", "--output", output, io_encoding="cp1252")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(r"\u62a5\u544a.json", result.stdout)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["source"], "simulation")
 
     def test_demo_report_replays_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as scratch:
